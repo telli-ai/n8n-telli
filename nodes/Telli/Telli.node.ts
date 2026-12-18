@@ -1601,7 +1601,7 @@ export class Telli implements INodeType {
 								const pageInfo = (listContactsResponse.pageInfo ?? {}) as IDataObject;
 								hasNextPage = pageInfo.hasNextPage === true;
 								nextCursor = typeof pageInfo.nextCursor === 'string' ? pageInfo.nextCursor : null;
-							} while (hasNextPage && nextCursor !== null);
+							} while (hasNextPage && nextCursor !== null && nextCursor.length > 0);
 
 							outputData.push({ json: { data: allContacts } });
 						} else {
@@ -1672,7 +1672,7 @@ export class Telli implements INodeType {
 								const pageInfo = (listAgentsResponse.pageInfo ?? {}) as IDataObject;
 								hasNextPage = pageInfo.hasNextPage === true;
 								nextCursor = typeof pageInfo.nextCursor === 'string' ? pageInfo.nextCursor : null;
-							} while (hasNextPage && nextCursor !== null);
+							} while (hasNextPage && nextCursor !== null && nextCursor.length > 0);
 
 							outputData.push({ json: { data: allAgents } });
 						} else {
